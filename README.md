@@ -2,6 +2,8 @@
 
 Portfólio de Ricardo Junkes, estudante de Análise e Desenvolvimento de Sistemas na UNICESUSC e desenvolvedor Full Stack em formação, em Florianópolis, SC.
 
+[Acesse o portfólio publicado](https://ricardojunkes.vercel.app)
+
 ![Captura da página inicial do portfólio](public/images/portfolio.jpg)
 
 ## Funcionalidades
