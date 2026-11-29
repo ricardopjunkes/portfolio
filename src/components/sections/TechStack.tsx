@@ -1,17 +1,17 @@
 import {
-  Columns3, Database, FlaskConical, GitFork,
-  Layers3, LockKeyhole, Network, RefreshCw, Zap,
+  BrainCircuit, Cloud, Columns3, Database, FileText, FlaskConical, GitFork,
+  Layers3, LockKeyhole, Network, RefreshCw, Workflow, Zap,
 } from 'lucide-react'
 import { technologyGroups, type TechnologyGroup } from '../../data/portfolio'
 import { Card } from '../ui/Card'
 
 const semanticIcons = {
-  network: Network, lock: LockKeyhole, database: Database,
-  schema: GitFork, request: Zap, cycle: RefreshCw,
-  board: Columns3, test: FlaskConical,
+  network: Network, database: Database, schema: GitFork, cycle: RefreshCw,
+  ai: BrainCircuit, workflow: Workflow, cloud: Cloud, document: FileText,
+  lock: LockKeyhole, request: Zap, board: Columns3, test: FlaskConical,
 }
 
-function StackCategory({ name, technologies }: TechnologyGroup) {
+function StackCategory({ name, technologies, note }: TechnologyGroup) {
   return (
     <div className="stack-group">
       <h3>{name}</h3>
@@ -31,6 +31,7 @@ function StackCategory({ name, technologies }: TechnologyGroup) {
           )
         })}
       </ul>
+      {note && <p className="mt-3 text-sm text-muted">{note}</p>}
     </div>
   )
 }

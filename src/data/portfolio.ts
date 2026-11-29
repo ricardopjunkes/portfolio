@@ -6,7 +6,7 @@ export const profile = {
   region: 'Santa Catarina, Brasil',
   role: 'Desenvolvedor Full Stack em formação',
   availability: 'Disponível para estágio em desenvolvimento de software',
-  intro: 'Estudante de Análise e Desenvolvimento de Sistemas, com foco na construção de aplicações web, integração de APIs e desenvolvimento Full Stack.',
+  intro: 'Estudante de Análise e Desenvolvimento de Sistemas em busca de estágio em desenvolvimento Full Stack. Em meus projetos, pratico a integração de inteligência artificial em aplicações Full Stack.',
   about: 'Gosto de transformar ideias em aplicações funcionais, da interface às APIs e aos bancos de dados. Uso projetos pessoais e acadêmicos para entender como essas camadas se conectam. Agora, busco minha primeira oportunidade em desenvolvimento de software.',
   email: 'ricardop.junkes@gmail.com',
   github: { handle: '@ricardopjunkes', url: 'https://github.com/ricardopjunkes' },
@@ -15,7 +15,7 @@ export const profile = {
   resume: { src: '/curriculo.pdf', filename: 'Ricardo-Junkes-Curriculo.pdf' },
 } as const
 
-type SemanticIcon = 'network' | 'lock' | 'database' | 'schema' | 'request' | 'cycle' | 'board' | 'test'
+type SemanticIcon = 'network' | 'database' | 'schema' | 'cycle' | 'ai' | 'workflow' | 'cloud' | 'document' | 'lock' | 'request' | 'board' | 'test'
 type Technology = { name: string } & (
   { logo: string; icon?: never } | { icon: SemanticIcon; logo?: never }
 )
@@ -23,17 +23,18 @@ type Technology = { name: string } & (
 export type TechnologyGroup = {
   name: string
   technologies: readonly Technology[]
+  note?: string
 }
 
 export const technologyGroups: readonly TechnologyGroup[] = [
   {
     name: 'Front-end',
     technologies: [
+      { name: 'React', logo: 'react' },
+      { name: 'TypeScript', logo: 'typescript' },
+      { name: 'JavaScript', logo: 'javascript' },
       { name: 'HTML5', logo: 'html5' },
       { name: 'CSS3', logo: 'css3' },
-      { name: 'JavaScript', logo: 'javascript' },
-      { name: 'TypeScript', logo: 'typescript' },
-      { name: 'React', logo: 'react' },
       { name: 'Tailwind CSS', logo: 'tailwindcss' },
       { name: 'Bootstrap', logo: 'bootstrap' },
       { name: 'Vite', logo: 'vitejs' },
@@ -59,6 +60,7 @@ export const technologyGroups: readonly TechnologyGroup[] = [
       { name: 'Prisma', logo: 'prisma' },
       { name: 'pgAdmin', logo: 'pgadmin' },
       { name: 'Modelagem relacional', icon: 'schema' },
+      { name: 'pgvector', icon: 'database' },
     ],
   },
   {
@@ -69,7 +71,6 @@ export const technologyGroups: readonly TechnologyGroup[] = [
       { name: 'VS Code', logo: 'vscode' },
       { name: 'Postman', logo: 'postman' },
       { name: 'Thunder Client', icon: 'request' },
-      { name: 'Vercel', logo: 'vercel' },
     ],
   },
   {
@@ -79,6 +80,8 @@ export const technologyGroups: readonly TechnologyGroup[] = [
       { name: 'Trello', logo: 'trello' },
       { name: 'Scrum', icon: 'cycle' },
       { name: 'Kanban', icon: 'board' },
+      { name: 'PRD', icon: 'document' },
+      { name: 'UML', icon: 'schema' },
     ],
   },
   {
@@ -88,6 +91,35 @@ export const technologyGroups: readonly TechnologyGroup[] = [
       { name: 'Supertest', icon: 'test' },
       { name: 'ESLint', logo: 'eslint' },
       { name: 'Prettier', logo: 'prettier' },
+    ],
+  },
+  {
+    name: 'Inteligência Artificial',
+    note: 'Conhecimentos práticos em desenvolvimento, aplicados em projetos.',
+    technologies: [
+      { name: 'LLM', icon: 'ai' },
+      { name: 'RAG', icon: 'document' },
+      { name: 'AI Agents', icon: 'ai' },
+      { name: 'Function Calling', icon: 'workflow' },
+      { name: 'Embeddings', icon: 'schema' },
+      { name: 'Gemini', icon: 'ai' },
+      { name: 'Ollama', icon: 'ai' },
+    ],
+  },
+  {
+    name: 'Automação e Integração',
+    note: 'MCP e n8n usados em experiências práticas locais.',
+    technologies: [
+      { name: 'MCP', icon: 'network' },
+      { name: 'n8n', icon: 'workflow' },
+    ],
+  },
+  {
+    name: 'Cloud e Deploy',
+    technologies: [
+      { name: 'Vercel', logo: 'vercel' },
+      { name: 'Render', icon: 'cloud' },
+      { name: 'Neon', icon: 'database' },
     ],
   },
 ]
@@ -101,26 +133,27 @@ export type Project = {
   features: readonly string[]
   technologies: readonly string[]
   repository?: string
+  demo?: string
   screenshot?: { src: string; preview: string; alt: string; width: number; height: number }
 }
 
 export const featuredProjects: readonly Project[] = [
   {
     id: 'finantrack',
-    title: 'FinanTrack',
+    title: 'FinanTrack — Gestão Financeira com IA',
     category: 'Aplicação Full Stack',
-    description: 'Sistema de gestão financeira pessoal com dashboard interativo, transações, categorias, metas, orçamentos e relatórios. Usa autenticação de usuários, integração com API REST e persistência em PostgreSQL.',
-    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Recharts'],
+    description: 'Aplicação full-stack de gestão financeira com controle de transações, metas, orçamentos, dashboards e assistente financeiro inteligente.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Gemini', 'Ollama', 'RAG', 'Function Calling', 'AI Agents', 'Embeddings', 'pgvector'],
     features: [
-      'Autenticação e controle de sessões',
-      'CRUD de transações e categorias',
-      'Gráficos interativos de receitas, despesas e saldo',
-      'Gerenciamento de metas e orçamentos',
-      'Exportação de relatórios em CSV',
-      'Arquitetura modular e testes automatizados',
-      'Validação de dados e proteção das sessões',
+      'Assistente financeiro com IA',
+      'Agente que consulta dados financeiros por meio de ferramentas',
+      'RAG para análise de documentos PDF',
+      'Autenticação e isolamento de dados por usuário',
+      'Gemini em produção e Ollama no ambiente local',
+      'Deploy com Vercel, Render e Neon',
     ],
     repository: 'https://github.com/ricardopjunkes/finantrack',
+    demo: 'https://finantrack-self.vercel.app',
     screenshot: {
       src: '/images/projects/finantrack.png',
       preview: '/images/projects/finantrack.webp',
