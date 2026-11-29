@@ -23,7 +23,6 @@ type Technology = { name: string } & (
 export type TechnologyGroup = {
   name: string
   technologies: readonly Technology[]
-  note?: string
 }
 
 export const technologyGroups: readonly TechnologyGroup[] = [
@@ -95,7 +94,6 @@ export const technologyGroups: readonly TechnologyGroup[] = [
   },
   {
     name: 'Inteligência Artificial',
-    note: 'Conhecimentos práticos em desenvolvimento, aplicados em projetos.',
     technologies: [
       { name: 'LLM', icon: 'ai' },
       { name: 'RAG', icon: 'document' },
@@ -108,7 +106,6 @@ export const technologyGroups: readonly TechnologyGroup[] = [
   },
   {
     name: 'Automação e Integração',
-    note: 'MCP e n8n usados em experiências práticas locais.',
     technologies: [
       { name: 'MCP', icon: 'network' },
       { name: 'n8n', icon: 'workflow' },
@@ -217,6 +214,7 @@ export const featuredProjects: readonly Project[] = [
       'Separação entre rotas e repositórios',
       'Testes manuais dos endpoints com Thunder Client',
     ],
+    repository: 'https://github.com/ricardopjunkes/controle_estoque',
   },
 ]
 

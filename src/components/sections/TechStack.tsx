@@ -11,7 +11,7 @@ const semanticIcons = {
   lock: LockKeyhole, request: Zap, board: Columns3, test: FlaskConical,
 }
 
-function StackCategory({ name, technologies, note }: TechnologyGroup) {
+function StackCategory({ name, technologies }: TechnologyGroup) {
   return (
     <div className="stack-group">
       <h3>{name}</h3>
@@ -31,7 +31,6 @@ function StackCategory({ name, technologies, note }: TechnologyGroup) {
           )
         })}
       </ul>
-      {note && <p className="mt-3 text-sm text-muted">{note}</p>}
     </div>
   )
 }
