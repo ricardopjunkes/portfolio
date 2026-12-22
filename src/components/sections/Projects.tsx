@@ -1,8 +1,8 @@
-import { Boxes, ExternalLink, Github, LayoutDashboard, ZoomIn } from 'lucide-react'
+import { Boxes, ExternalLink, Github, Bot, ZoomIn } from 'lucide-react'
 import { featuredProjects, type Project } from '../../data/portfolio'
 import { Card } from '../ui/Card'
 
-const projectIcons = { riftlab: null, finantrack: null, zenith: LayoutDashboard, estoque: Boxes }
+const projectIcons = { riftlab: null, finantrack: null, jarvis: Bot, estoque: Boxes }
 
 function ProjectCard({ project }: { project: Project }) {
   const Icon = projectIcons[project.id]

@@ -122,7 +122,7 @@ export const technologyGroups: readonly TechnologyGroup[] = [
 ]
 
 export type Project = {
-  id: 'riftlab' | 'finantrack' | 'zenith' | 'estoque'
+  id: 'riftlab' | 'finantrack' | 'jarvis' | 'estoque'
   title: string
   category: string
   description: string
@@ -184,21 +184,20 @@ export const featuredProjects: readonly Project[] = [
     },
   },
   {
-    id: 'zenith',
-    title: 'Zenith App',
-    category: 'Projeto acadêmico colaborativo',
-    description: 'Aplicação Full Stack desenvolvida em equipe para acompanhar metas e progresso pessoal.',
-    contribution: 'Desenvolvi o Dashboard Central, responsável por exibir indicadores e integrar os dados da API REST.',
-    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
+    id: 'jarvis',
+    title: 'JARVIS — Assistente Pessoal',
+    category: 'Aplicação desktop · Beta',
+    description: 'Assistente pessoal para Windows com conversa em português, IA local e automações sob controle do usuário. Reúne rotinas, lembretes e recursos de voz em uma interface desktop.',
+    technologies: ['Electron', 'React', 'TypeScript', 'Vite', 'CSS', 'Python', 'FastAPI', 'Pydantic', 'SQLite', 'Ollama'],
     features: [
-      'Dashboard Central com indicadores de produtividade',
-      'Integração entre o dashboard e a API REST',
-      'Registro e acompanhamento do progresso de metas',
-      'Consultas de dados com Prisma',
-      'Persistência de dados em PostgreSQL',
-      'Desenvolvimento colaborativo com Git e GitHub',
+      'Conversas com contexto recente e modelos locais',
+      'Reconhecimento e síntese de voz locais',
+      'Rotinas com prévia e aprovação do usuário',
+      'Lembretes, temporizadores e notificações locais',
+      'Pesquisa opcional com respostas acompanhadas de fontes',
+      'Preferências persistidas em SQLite mediante autorização',
     ],
-    repository: 'https://github.com/Joao-Healy/Zenith-App',
+    repository: 'https://github.com/ricardopjunkes/jarvis',
   },
   {
     id: 'estoque',
