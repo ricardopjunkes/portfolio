@@ -198,6 +198,13 @@ export const featuredProjects: readonly Project[] = [
       'Preferências persistidas em SQLite mediante autorização',
     ],
     repository: 'https://github.com/ricardopjunkes/jarvis',
+    screenshot: {
+      src: '/images/projects/jarvis.png',
+      preview: '/images/projects/jarvis.png',
+      alt: 'Interface do JARVIS com conversa e painel de atividade do assistente',
+      width: 1308,
+      height: 868,
+    },
   },
   {
     id: 'estoque',
